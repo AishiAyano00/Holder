@@ -1,0 +1,28 @@
+local PlaceId = game.PlaceId
+
+script_key = "nil"
+
+local Hub = {
+    [114204398207377] = "https://api.getpolsec.com/scripts/hosted/a7470ebd27440d0a5a73c4078190bbcb99159cdc2e438c7643e416d0c6705346.lua",
+    [98927955463992] = "https://api.getpolsec.com/scripts/hosted/a7470ebd27440d0a5a73c4078190bbcb99159cdc2e438c7643e416d0c6705346.lua",
+
+    [123974602339071] = function()
+        print("hello world")
+    end
+}
+
+local Script = Hub[PlaceId]
+
+if Script then
+    if type(Script) == "function" then
+        Script()
+    else
+        loadstring(game:HttpGet(Script))()
+    end
+else
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "What??",
+        Text = "Game Unsupported!",
+        Duration = 30
+    })
+end
